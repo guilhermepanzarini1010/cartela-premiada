@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cartela premiada</title>
+<meta name="claude:search" content="Cartela premiada para sorteio ao vivo, no estilo nostálgico das cartelas de rifa de papel com nomes, números ou bichos, em pé no centro de um fundo de galáxia com lua, estrelas e luzes piscando. O apresentador marca quem comprou cada item, define até cinco prêmios e faz o sorteio aleatório animado na hora. Mostra o último ganhador e o total de prêmios pagos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Archivo+Black&family=Caveat:wght@600;700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--paper:#fff;--gold:#ffc83d;--gold2:#ffe9a3;--red:#e8202a;--txt:#f4f1ff;--mut:#b9b3d6;--glass:rgb(14 14 32/.72);--edge:rgb(255 200 61/.35)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:radial-gradient(ellipse at 15% 25%,#3b0f4f66,transparent 55%) fixed,radial-gradient(ellipse at 85% 75%,#0c2b6666,transparent 55%) fixed,#05060f;color:var(--txt);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+button,input,select{font:inherit;font-size:16px}
+button{cursor:pointer;min-height:44px;border-radius:12px;border:1px solid var(--edge);background:#1a1a36;color:var(--txt);padding:8px 16px;font-weight:800}
+button:disabled{opacity:.4;cursor:not-allowed}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+input,select{width:100%;min-height:44px;border-radius:10px;border:1px solid #444a7a;background:#0d0e22;color:var(--txt);padding:8px 12px}
+label{display:block;font-weight:600;font-size:14px;margin:12px 0 4px;color:var(--mut)}
+.hidden{display:none!important}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.moon{position:fixed;z-index:0;pointer-events:none;width:min(58vw,640px);aspect-ratio:1;border-radius:50%;right:2%;top:22%;background:center/contain no-repeat;box-shadow:0 0 120px 30px #ffffff14,0 0 260px 80px #9fb6ff10;opacity:.95}
+.decor{position:fixed;inset:0;z-index:1;pointer-events:none}
+.decor>*{position:absolute;animation:float 7s ease-in-out infinite;filter:drop-shadow(0 0 14px #ffc83d55)}
+@keyframes float{50%{transform:translateY(-22px) rotate(6deg)}}
+.bulbs{position:fixed;top:0;bottom:0;width:22px;z-index:2;display:flex;flex-direction:column;justify-content:space-around;align-items:center;pointer-events:none}
+.bulbs.l{left:6px}.bulbs.r{right:6px}
+.bulbs.t{left:30px;right:30px;top:4px;bottom:auto;width:auto;height:18px;flex-direction:row}
+.bulbs i{width:13px;height:13px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px 4px var(--gold);animation:swap .8s steps(1) infinite}
+.bulbs i:nth-child(2n){animation-delay:-.4s}
+@keyframes swap{50%{background:var(--red);box-shadow:0 0 12px 4px var(--red)}}
+@keyframes blink{50%{opacity:.18;box-shadow:none}}
+.top{position:relative;z-index:3;text-align:center;padding:30px 16px 0}
+.tag{display:inline-flex;align-items:center;gap:8px;padding:5px 14px;border-radius:99px;border:1px solid var(--edge);background:#0008;color:var(--gold);font-weight:800;font-size:14px}
+.tag::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 8px var(--red);animation:blink 1s steps(1) infinite}
+h1{margin:6px 0 0;font-family:"Archivo Black",Impact,sans-serif;font-weight:400;font-size:clamp(54px,10vw,120px);line-height:1;letter-spacing:.01em;
+background:linear-gradient(180deg,#fff7d6 0%,#ffd45a 45%,#ff9d1c 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+filter:drop-shadow(0 4px 0 #a54f00) drop-shadow(0 0 26px #ffb22e88);animation:glow 2.4s ease-in-out infinite}
+@keyframes glow{50%{filter:drop-shadow(0 4px 0 #a54f00) drop-shadow(0 0 44px #ffc83dcc)}}
+.top p{margin:6px auto 0;max-width:560px;color:#e6e1ff;text-shadow:0 1px 8px #000,0 0 2px #000}
+.hostbtn{position:fixed;top:28px;right:38px;z-index:20;min-height:40px;font-size:14px;background:#0009}
+.stage{position:relative;z-index:3;max-width:1400px;margin:0 auto;padding:14px 34px 48px;display:grid;gap:clamp(10px,2vw,28px);align-items:start;grid-template-columns:minmax(118px,1fr) minmax(0,var(--cw,500px)) minmax(118px,1fr)}
+@media(max-width:540px){.stage{grid-template-columns:minmax(0,1fr)}.center{order:-1}}
+.panel{background:linear-gradient(180deg,#17122ee6,#0b0a1ce6);backdrop-filter:blur(6px);border:2px solid var(--gold);border-radius:18px;padding:16px 18px;box-shadow:0 0 0 4px #ffc83d22,0 0 34px #ffc83d33;overflow:hidden}
+.panel h2{margin:-16px -18px 12px;padding:9px 16px;border-radius:17px 17px 0 0;background:linear-gradient(90deg,#b80d18,#ff3b3b 60%,#b80d18);color:#fff;font-family:"Archivo Black",sans-serif;font-weight:400;font-size:16px;display:flex;align-items:center;gap:8px;text-shadow:0 1px 0 #0006}
+.panel h2 svg{stroke:#fff}.panel h2 svg[fill="#ffc83d"]{fill:#fff}
+.side{display:grid;gap:22px}
+.livebox{background:#ffffff0d;border:1px solid #ffffff1a;border-radius:12px;padding:10px 12px;display:flex;gap:10px;align-items:flex-start}
+.livebox>div{flex:1}
+.dot{width:10px;height:10px;border-radius:50%;background:#2bd66b;box-shadow:0 0 8px #2bd66b;margin-top:7px;flex:none}
+.bar{height:10px;border-radius:9px;background:#ffffff1a;overflow:hidden;margin-top:8px}
+.bar b{display:block;height:100%;background:linear-gradient(90deg,var(--red),var(--gold));border-radius:9px;transition:width .4s}
+.draw{width:100%;margin-top:14px;min-height:56px;border:0;border-radius:14px;font-family:"Archivo Black",sans-serif;font-weight:400;font-size:22px;color:#fff;background:linear-gradient(180deg,#ff3b3b,#c40f1a);box-shadow:0 6px 0 #7d0710,0 0 26px #ff2a2a88;animation:pulse 1.6s ease-in-out infinite}
+.draw:disabled{animation:none}
+@keyframes pulse{50%{box-shadow:0 6px 0 #7d0710,0 0 46px #ff2a2acc}}
+.floaty{animation:bob 5s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-10px)}}
+.lw .who{font-family:"Archivo Black",sans-serif;font-size:clamp(26px,3vw,34px);line-height:1.05;color:var(--gold);text-transform:uppercase;overflow-wrap:anywhere}
+.lw p{margin:4px 0;color:var(--mut);font-size:14px}
+.paid{font-family:"Archivo Black",sans-serif;font-size:clamp(34px,4vw,46px);line-height:1;color:var(--gold);text-shadow:0 0 20px #ffc83d88}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.steps li{display:flex;gap:12px;align-items:flex-start;font-size:15px;color:var(--mut)}
+.steps b{color:var(--txt)}
+.steps span{flex:none;width:30px;height:30px;border-radius:8px;background:var(--gold);color:#2a1500;display:grid;place-items:center;font-weight:800}
+.rule{margin-top:12px;font-size:14px;color:var(--gold2);border-top:1px dashed var(--edge);padding-top:10px}
+.hist{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:14px;color:var(--mut)}
+.hist li{border-top:1px dashed #ffffff22;padding-top:6px}
+.hist b{color:var(--txt)}
+.center{position:relative;justify-self:center;width:100%;max-width:var(--cw,500px)}
+.big-cells .c{min-height:82px;padding:6px 4px 14px}.big-cells .c .cn{font-size:17px}.big-cells .c .cb{font-size:24px}.big-cells .c .ci{font-size:12px}
+.strap{height:26px;margin:0 18%;background:linear-gradient(#2b2b2b,#111);border-radius:6px 6px 0 0;display:flex;justify-content:space-around;align-items:center}
+.strap i{width:12px;height:12px;border-radius:50%;background:radial-gradient(circle,#999 30%,#444 32%,#ddd 60%,#666)}
+.card{background:var(--paper);color:#000;border:2px solid #000;border-radius:4px;padding:10px 10px 8px;box-shadow:0 0 0 6px #0003,0 24px 60px #000c,0 0 60px #ffc83d33}
+.ch{text-align:center;border:2px solid #000;padding:4px 6px 2px}
+.ch .t{font-family:"Alfa Slab One",serif;font-size:clamp(30px,5vw,40px);line-height:1;-webkit-text-stroke:1.2px #000;color:transparent;text-shadow:2px 2px 0 #0003}
+.ch .k{font-family:"Alfa Slab One",serif;font-size:clamp(20px,3.4vw,26px);line-height:1.05;text-transform:uppercase}
+.ch .s{font-family:"Archivo Black",sans-serif;font-size:clamp(18px,2.4vw,24px);background:#000;color:#fff;margin:4px -6px 0;padding:3px 0}
+.pz{border:2px solid #000;border-top:0}
+.pz div{display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid #000;padding:3px 8px;font-family:"Archivo Black",sans-serif;font-size:clamp(14px,1.8vw,18px)}
+.pz div:first-child{border-top:0}
+.pz em{font-style:normal;font-family:"Archivo Black",sans-serif;font-size:clamp(20px,2.8vw,28px);line-height:1.1;color:#c40f1a}
+.grid{display:grid;grid-template-columns:repeat(var(--cols,5),minmax(0,1fr));border-left:2px solid #000;border-top:2px solid #000;margin-top:8px}
+.c{position:relative;min-height:56px;border:0;border-right:2px solid #000;border-bottom:2px solid #000;border-radius:0;background:transparent;color:#000;padding:3px 3px 13px;display:flex;flex-direction:column;align-items:center;font-weight:400;text-align:center;transition:background .12s,transform .12s}
+.c .cn{font-weight:800;font-size:12px;line-height:1.1;text-transform:uppercase;overflow-wrap:anywhere}
+.numeros .c .cn{font-family:"Alfa Slab One",serif;font-size:18px}
+.c .cb{font-family:Caveat,cursive;font-weight:700;font-size:17px;line-height:1;color:#b0102a;margin-top:2px;overflow-wrap:anywhere}
+.c .ci{position:absolute;left:3px;bottom:1px;font-size:9px;font-weight:800}
+.c.sold{background:#00000010}
+.c.hit{background:var(--gold)!important;transform:scale(1.12);z-index:2;box-shadow:0 0 18px var(--gold)}
+.c.win{background:#fff7c2!important;box-shadow:inset 0 0 0 3px #000}
+.c .bd{position:absolute;top:-8px;right:-6px;background:var(--red);color:#fff;border:2px solid #000;border-radius:99px;font-size:11px;font-weight:800;padding:0 5px;z-index:3}
+.c.out{opacity:.45}
+.host-on .c{cursor:pointer}.host-on .c:hover{background:#fff6}
+.cf{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px}
+.cf .brand{font-family:"Alfa Slab One",serif;font-size:15px;line-height:1.05}
+.cf .brand small{display:block;font-family:Inter,sans-serif;font-weight:800;font-size:11px;color:#b0102a}
+.bc{flex:none;width:96px;height:30px;background:repeating-linear-gradient(90deg,#000 0 2px,transparent 2px 4px,#000 4px 5px,transparent 5px 8px,#000 8px 11px,transparent 11px 12px),#fff;border:3px solid #fff;outline:1px solid #000}
+.note{font-size:13px;color:var(--mut);margin:6px 0 0}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(400px,100vw);z-index:30;background:#0b0c1c;border-left:1px solid var(--edge);padding:18px 18px 40px;overflow-y:auto;transform:translateX(105%);transition:transform .25s}
+.drawer.open{transform:none}
+.drawer h2{font-family:"Archivo Black",sans-serif;font-weight:400;font-size:22px;margin:0}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.row>*{flex:1 1 120px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips button{flex:1 1 54px;padding:6px 8px}
+.chips button.on{background:var(--gold);color:#2a1500;border-color:var(--gold)}
+.chips .sw{flex:0 0 40px;width:40px;height:40px;border-radius:8px;padding:0;border:2px solid #000}
+.chips .sw.on{outline:3px solid var(--gold);outline-offset:2px}
+.pri{background:var(--gold);color:#2a1500;border-color:var(--gold)}
+.danger{border-color:#ff5a5a;color:#ffb3b3}
+.fly{position:fixed;left:40px;bottom:24px;z-index:25;background:var(--glass);border:1px solid var(--edge);border-radius:14px;padding:10px 14px;max-width:min(320px,80vw);box-shadow:0 0 30px #ffc83d33;animation:flyin .5s ease-out}
+.fly b{color:var(--gold)}
+@keyframes flyin{from{transform:translateX(-120%);opacity:0}}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#fff;color:#000;padding:10px 18px;border-radius:12px;font-weight:700;display:none;z-index:60;max-width:90vw}
+dialog{border:1px solid var(--edge);border-radius:18px;background:#0f1026;color:var(--txt);padding:20px;width:min(420px,92vw)}
+dialog::backdrop{background:rgb(0 0 0/.65)}
+dialog h3{font-family:"Archivo Black",sans-serif;font-weight:400;font-size:26px;margin:0 0 4px;text-transform:uppercase;color:var(--gold)}
+.ov{position:fixed;inset:0;z-index:50;display:none;place-items:center;background:rgb(3 3 12/.82);padding:16px;text-align:center}
+.ov.show{display:grid}
+.ovbox{border:2px solid var(--gold);border-radius:26px;padding:28px 24px;max-width:640px;width:100%;background:radial-gradient(circle at 50% 0,#3a2a00,#0d0d20 70%);box-shadow:0 0 80px #ffc83d66}
+.ovbox .lbl{font-weight:800;color:var(--gold2);font-size:18px}
+.ovbox .big{font-family:"Archivo Black",sans-serif;font-size:clamp(44px,9vw,90px);line-height:1;text-transform:uppercase;overflow-wrap:anywhere;margin:12px 0;background:linear-gradient(180deg,#fff7d6,#ffc83d 60%,#ff9d1c);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ovbox .amt{font-family:"Archivo Black",sans-serif;font-size:clamp(30px,6vw,48px);color:#fff}
+.ovbox p{color:var(--mut);margin:6px 0}
+.cd{font-family:"Archivo Black",sans-serif;font-size:clamp(140px,32vw,280px);line-height:1;color:var(--gold);text-shadow:0 0 60px #ffc83d}
+canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:55;width:100%;height:100%}
+@media(max-width:999px){.stage{padding-inline:26px}.panel{padding:10px 10px;border-radius:14px}.panel h2{font-size:11px!important;margin:-10px -10px 8px!important;padding:6px 8px!important;line-height:1.2}.panel h2 svg{display:none}#drawNote,.livebox .dot{display:none}.livebox{display:block}.livebox b{font-size:13px}.paid+.note{display:none}.c .cn{font-size:clamp(8px,1.5vw,11px);overflow-wrap:normal;word-break:normal;hyphens:auto}.c .cb{font-size:14px}.grid:not(.big-cells) .c{min-height:48px}.ch .t{font-size:26px}.ch .k{font-size:18px}.hostbtn{top:auto;bottom:10px;right:30px;min-height:34px;font-size:12px;padding:4px 10px;opacity:.7}.side{gap:12px}.lw .who{font-size:17px}.lw p{font-size:12px}.paid{font-size:24px}.steps{gap:8px}.steps li{font-size:12px;gap:6px;line-height:1.3}.steps span{width:20px;height:20px;font-size:11px;border-radius:6px}.draw{font-size:15px;min-height:46px}.livebox{padding:8px}.note,.lw p{font-size:12px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<script>window.CARTELA_CFG={url:"https://rvnmjdlblsvfabsihbez.supabase.co",key:"sb_publishable_trCHohMpFCi51YGRHHfpMA_AYsmTqGK"};</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
+</head>
+<body>
+<canvas id="sky"></canvas>
+<div class="moon"></div>
+<div class="decor" id="decor"></div>
+<div class="bulbs l" id="bl"></div><div class="bulbs r" id="br"></div><div class="bulbs t" id="bt"></div>
+
+<button class="hostbtn" id="bHost">Sou o apresentador</button>
+
+<header class="top">
+  <h1>PREMI0S</h1>
+</header>
+
+<main class="stage">
+  <aside class="side">
+    <section class="panel">
+      <h2><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffc83d" stroke-width="2.4"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Ao vivo</h2>
+      <div class="livebox"><span class="dot"></span><div><b id="lvT">Cartela aberta</b><br><small id="lvS" style="color:var(--mut)">0 de 10 vendidos</small><div class="bar"><b id="lvBar" style="width:0"></b></div></div></div>
+      <button class="draw hidden" id="bDraw">SORTEAR AGORA</button>
+      <p class="note" id="drawNote">O sorteio acontece ao vivo assim que a cartela fechar.</p>
+    </section>
+    <section class="panel lw floaty" id="lw">
+      <h2><svg width="18" height="18" viewBox="0 0 24 24" fill="#ffc83d"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.5 7L12 17.6 5.7 21.1l1.5-7L2 9.3l7-.8z"/></svg>Último ganhador</h2>
+      <div id="lwBody"><p>Ainda não teve sorteio. O próximo pode ser você!</p></div>
+    </section>
+  </aside>
+
+  <section class="center">
+    <div class="strap"><i></i><i></i><i></i></div>
+    <div class="card" id="card">
+      <div class="ch"><div class="t">CARTELAS</div><div class="k" id="cK">10 NOMES</div><div class="s" id="cS">R$ 10,00 CADA</div></div>
+      <div class="pz" id="pz"></div>
+      <div class="grid" id="grid"></div>
+      <div class="cf">
+        <div class="brand"><svg width="22" height="22" viewBox="0 0 24 24" fill="#0a7a2f" style="vertical-align:-4px"><circle cx="8" cy="8" r="4.2"/><circle cx="16" cy="8" r="4.2"/><circle cx="8" cy="16" r="4.2"/><circle cx="16" cy="16" r="4.2"/><path d="M12 12l5 10" stroke="#0a7a2f" stroke-width="2"/></svg> CARTELA PREMIADA<small>Sorteio ao vivo</small></div>
+        <div class="bc"></div>
+      </div>
+    </div>
+  </section>
+
+  <aside class="side">
+    <section class="panel floaty" style="animation-delay:-2s">
+      <h2><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffc83d" stroke-width="2.4"><rect x="3" y="9" width="18" height="12" rx="1"/><path d="M3 13h18M12 9v12M12 9c-2-4-6-4-6-1.5S10 9 12 9zm0 0c2-4 6-4 6-1.5S14 9 12 9z"/></svg>Prêmios pagos até agora</h2>
+      <div class="paid" id="paid">R$ 0,00</div>
+      <p class="note">Prêmio enviado direto no Pix do ganhador.</p>
+    </section>
+    <section class="panel">
+      <h2><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffc83d" stroke-width="2.4"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>Como funciona</h2>
+      <ol class="steps">
+        <li><span>1</span><div><b id="st1">Escolha seu nome</b> na cartela</div></li>
+        <li><span>2</span><div>Pague <b id="st2">R$ 10,00</b> no <b>Pix da live</b> e avise</div></li>
+        <li><span>3</span><div>Cartela cheia? <b>Sorteio na hora</b>, aleatório: ninguém escolhe o resultado</div></li>
+        <li><span>4</span><div>Ganhou? O prêmio <b>cai no seu Pix</b></div></li>
+      </ol>
+      <div class="rule hidden" id="ruleTxt"></div>
+    </section>
+    <section class="panel hidden" id="histBox">
+      <h2>Sorteios anteriores</h2>
+      <ul class="hist" id="hist"></ul>
+    </section>
+  </aside>
+</main>
+
+<aside class="drawer" id="drawer" aria-label="Painel do apresentador">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h2>Painel</h2><button id="bClose">Fechar</button></div>
+  <button id="bLeave" style="width:100%;margin-top:8px;font-size:14px;min-height:40px">Sair do modo apresentador</button>
+  <p class="note">Toque num item da cartela para colocar quem comprou e o WhatsApp.</p>
+  <button class="draw" id="bDraw2" style="font-size:18px">SORTEAR AGORA</button>
+  <label for="hTitle">Nome da cartela (aparece no topo)</label>
+  <input id="hTitle" maxlength="40">
+  <div class="row">
+    <div><label for="hType">Tipo</label><select id="hType"><option value="nomes">Nomes</option><option value="numeros">Números</option><option value="bichos">Bichos</option></select></div>
+    <div><label for="hCount">Quantidade</label><select id="hCount"><option>10</option><option>15</option><option>20</option><option>25</option><option>30</option><option>40</option><option>50</option></select></div>
+  </div>
+  <p class="note">Tipo e quantidade só mudam enquanto nada foi vendido.</p>
+  <label>Valor de cada item</label>
+  <div class="chips" id="pChips"></div>
+  <label for="hPrice">Ou digite o valor (R$)</label>
+  <input type="number" id="hPrice" min="1" step="1" inputmode="numeric">
+  <label for="hPN">Quantos prêmios</label>
+  <select id="hPN"><option value="1">1 prêmio</option><option value="2">2 prêmios</option><option value="3">3 prêmios</option><option value="4">4 prêmios</option><option value="5">5 prêmios</option></select>
+  <div id="pzIn"></div>
+  <p class="note" id="calc"></p>
+  <label>Cor da cartela</label>
+  <div class="chips" id="cChips"></div>
+  <label for="hRule">Quem ganhou nos últimos sorteios concorre?</label>
+  <select id="hRule"><option value="0">Sim, todos concorrem</option><option value="1">Ganhador do último sorteio não concorre</option><option value="2">Ganhadores dos últimos 2 sorteios não</option><option value="3">Ganhadores dos últimos 3 sorteios não</option><option value="5">Ganhadores dos últimos 5 sorteios não</option></select>
+  <div class="row">
+    <button id="bNames">Gerar nova cartela</button>
+    <button id="bRound" class="pri">Nova rodada</button>
+  </div>
+  <details style="margin-top:14px"><summary style="cursor:pointer;font-weight:700">Compradores (só você vê)</summary><ul class="hist" id="buyers" style="margin-top:8px"></ul></details>
+  <div class="row"><button id="bReset" class="danger">Zerar histórico e prêmios pagos</button></div>
+  <p class="note" id="saveInfo"></p>
+</aside>
+
+<dialog id="dName">
+  <form method="dialog">
+    <h3 id="dnTitle">Nome</h3>
+    <label for="dnBuyer">Quem comprou</label>
+    <input id="dnBuyer" maxlength="40" autocomplete="off">
+    <label for="dnPhone">WhatsApp / telefone</label>
+    <input id="dnPhone" inputmode="tel" maxlength="20" placeholder="(11) 91234-5678" autocomplete="off">
+    <p class="note">Na cartela aparece o nome de quem comprou. Do telefone, só o final.</p>
+    <div class="row">
+      <button type="submit" class="pri" value="sell">Vendido (Pix ok)</button>
+      <button type="submit" value="free" id="dnFree">Liberar</button>
+      <button type="submit" value="cancel">Cancelar</button>
+    </div>
+  </form>
+</dialog>
+<dialog id="dPin">
+  <form method="dialog">
+    <h3>Apresentador</h3>
+    <label for="pinIn">Digite seu código de apresentador</label>
+    <input id="pinIn" type="password" autocomplete="current-password">
+    <div class="row"><button type="submit" class="pri" value="ok">Entrar</button><button type="submit" value="cancel">Cancelar</button></div>
+  </form>
+</dialog>
+<dialog id="dAsk">
+  <form method="dialog">
+    <h3 id="askT">Confirmar</h3>
+    <p id="askP"></p>
+    <div class="row"><button type="submit" class="pri" value="ok">Confirmar</button><button type="submit" value="cancel">Cancelar</button></div>
+  </form>
+</dialog>
+
+<div class="ov" id="ov"><div class="ovbox" id="ovbox"></div></div>
+<canvas id="fx"></canvas>
+<div id="toast" role="status"></div>
+
+<script>
+{
+const NAMES=["Ana","Bruno","Carla","Diego","Eduarda","Felipe","Gabriela","Heitor","Isabela","João","Júlia","Kauã","Larissa","Lucas","Marina","Mateus","Natália","Otávio","Paula","Rafael","Sabrina","Thiago","Valentina","Vinícius","Yasmin","Arthur","Beatriz","Caio","Daniela","Enzo","Fernanda","Gustavo","Helena","Igor","Jéssica","Leonardo","Luana","Miguel","Nicole","Pedro","Rebeca","Samuel","Tainá","Vitória","Wesley","Alice","Bernardo","Camila","Davi","Eloá","Fábio","Giovana","Henrique","Lívia","Murilo","Priscila","Renata","Sofia","Tatiane","Wagner","Lorena","Cauã","Bianca","Rodrigo","Manuela","Cecília","Raul","Clara","Benício","Aline"];
+const BICHOS=["Avestruz","Águia","Burro","Borboleta","Cachorro","Cabra","Carneiro","Camelo","Cobra","Coelho","Cavalo","Elefante","Galo","Gato","Jacaré","Leão","Macaco","Porco","Pavão","Peru","Touro","Tigre","Urso","Veado","Vaca","Zebra","Girafa","Panda","Lobo","Raposa","Golfinho","Tubarão","Coruja","Papagaio","Tartaruga","Pinguim","Onça","Capivara","Tucano","Arara","Baleia","Polvo","Sapo","Esquilo","Canguru","Rinoceronte","Hipopótamo","Flamingo","Gorila","Lhama"];
+const PAPERS={branco:"#ffffff",laranja:"#ff7a2a",amarelo:"#fff27a",azul:"#bfe3ea",rosa:"#ffb3d1",verde:"#b9f0b0",vermelho:"#ff5a52"};
+const PRICES=[5,10,20,50,100];
+const KIND={nomes:["nome","NOMES","Escolha seu nome"],numeros:["número","NÚMEROS","Escolha seu número"],bichos:["bicho","BICHOS","Escolha seu bicho"]};
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const brl=v=>"R$ "+Number(v||0).toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2});
+const rnd=n=>{const a=new Uint32Array(1),lim=Math.floor(0x100000000/n)*n;let x;do{crypto.getRandomValues(a);x=a[0]}while(x>=lim);return x%n};
+const shuffle=arr=>{const a=arr.slice();for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const uid=()=>Array.from(crypto.getRandomValues(new Uint8Array(6)),b=>b.toString(16).padStart(2,"0")).join("");
+const digits=p=>String(p||"").replace(/\D/g,"");
+const mask=p=>{const d=digits(p);return d?"final "+d.slice(-4):""};
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const newNames=(type="nomes",count=10)=>{const list=type==="numeros"?Array.from({length:count},(_,i)=>String(i+1).padStart(2,"0")):type==="bichos"?BICHOS.slice(0,count):shuffle(NAMES).slice(0,count);return list.map(n=>({id:uid(),name:n,sold:false,tail:"",buyer:""}))};
+const fresh=()=>({title:"Cartela premiada",price:10,type:"nomes",color:"branco",names:newNames("nomes",10),prizes:[{amount:null}],rule:0,excluded:[],result:null,history:[],paid:0,round:1});
+
+let panel=false,S=null,P={},db=null,docRef=null,privRef=null,host=false,ready=false,seenRes=null,animating=false,revealed=new Set(),prevSold=null;
+const LS="cartela-premiada-v1";
+
+function toast(t){const e=$("toast");e.textContent=t;e.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display="none",3200)}
+function ask(title,text){return new Promise(r=>{const d=$("dAsk");$("askT").textContent=title;$("askP").textContent=text;d.returnValue="";d.onclose=()=>r(d.returnValue==="ok");d.showModal()})}
+const sold=()=>S.names.filter(n=>n.sold);
+function computeExcluded(){const k=+S.rule||0,recent=(P._wins||[]).slice(-k).map(digits).filter(Boolean);S.excluded=k?S.names.filter(n=>n.sold&&recent.includes(digits(P[n.id]?.phone))).map(n=>n.id):[]}
+const eligible=()=>sold().filter(n=>!(S.excluded||[]).includes(n.id));
+const prizeAt=(i,base)=>{const a=+(S.prizes[i]?.amount);return a>0?a:(i===0?Math.round(base*70)/100:0)};
+function normalize(d){
+  d.type||="nomes";d.color||="branco";d.excluded||=[];d.history||=[];d.paid||=0;d.round||=1;
+  if(!Array.isArray(d.prizes)||!d.prizes.length)d.prizes=[{amount:null}];
+  if(d.result&&!d.result.winners)d.result.winners=[{pos:1,id:d.result.id,name:d.result.name,buyer:d.result.buyer||"",tail:d.result.tail||"",prize:d.result.prize}];
+  d.history=d.history.map(h=>h.winners?h:{round:h.round,at:h.at,winners:[{pos:1,name:h.name,buyer:h.buyer||"",prize:h.prize}]});
+  return d;
+}
+
+function render(){
+  if(!S)return;
+  const K=KIND[S.type]||KIND.nomes,N=S.names.length,s=sold().length,full=N*S.price;
+  document.documentElement.style.setProperty("--paper",PAPERS[S.color]||PAPERS.branco);
+  $("cK").textContent=`${N} ${K[1]}`;$("cS").textContent=`${brl(S.price)} CADA`;
+  $("st1").textContent=K[2];$("st2").textContent=brl(S.price);
+  const base=S.result?S.result.total:full;
+  $("pz").innerHTML=S.prizes.map((p,i)=>`<div><span>${i+1}º PRÊMIO:</span><em>${esc(brl(prizeAt(i,base)))}</em></div>`).join("");
+  const wins={};(S.result?.winners||[]).forEach(w=>{if(!animating||revealed.has(w.id))wins[w.id]=w.pos});
+  const cols=N<=10?2:N<=15?3:N<=20?4:5;
+  $("grid").className="grid "+(S.type==="numeros"?"numeros ":"")+(cols<5?"big-cells":"");
+  $("grid").style.setProperty("--cols",cols);
+  document.querySelector(".center").style.setProperty("--cw",cols<5?(cols*150+26)+"px":"500px");
+  $("grid").innerHTML=S.names.map((n,i)=>`<button class="c ${n.sold?"sold":""} ${wins[n.id]?"win":""} ${(S.excluded||[]).includes(n.id)?"out":""}" data-id="${esc(n.id)}" ${host?"":"tabindex='-1'"} aria-label="${esc(n.name)} ${n.sold?"vendido":"disponível"}"><span class="cn">${esc(n.name)}</span><span class="cb">${n.sold?esc(n.buyer||"vendido"):""}</span><span class="ci">${i+1}</span>${wins[n.id]?`<span class="bd">${wins[n.id]}º</span>`:""}</button>`).join("");
+  document.body.classList.toggle("host-on",host);
+  $("lvT").textContent=S.result?"Sorteio realizado":s===N?"Cartela fechada!":"Cartela aberta";
+  $("lvS").textContent=`${s} de ${N} vendidos`;$("lvBar").style.width=(N?s/N*100:0)+"%";
+  $("drawNote").textContent=S.result?"Resultado salvo. Nova cartela em breve!":s===N?"Cartela cheia! Sorteio a qualquer momento.":`Faltam ${N-s}. O sorteio acontece ao vivo assim que a cartela fechar.`;
+  for(const id of ["bDraw","bDraw2"]){const b=$(id);b.classList.toggle("hidden",!host);b.disabled=!!S.result||!eligible().length;b.textContent=S.result?"SORTEIO FEITO":"SORTEAR AGORA"}
+  const last=S.result&&!animating?{at:S.result.at,winners:S.result.winners}:S.history[S.history.length-1];
+  if(last&&last.winners?.length){const w=last.winners[0];
+    $("lwBody").innerHTML=`<div class="who">${esc(w.buyer||w.name)}</div><p>Escolheu <b style="color:var(--txt)">${esc(w.name)}</b> · levou <b style="color:var(--gold)">${esc(brl(w.prize))}</b></p>${last.winners.slice(1).map(x=>`<p>${esc(x.pos)}º · ${esc(x.buyer||x.name)} · ${esc(brl(x.prize))}</p>`).join("")}<p>${esc(new Date(last.at).toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}))}</p>`;
+  }else $("lwBody").innerHTML="<p>Ainda não teve sorteio. O próximo pode ser você!</p>";
+  $("paid").textContent=brl(S.paid);
+  const k=+S.rule||0;$("ruleTxt").classList.toggle("hidden",!k);
+  $("ruleTxt").textContent=k?`Regra: quem ganhou ${k===1?"o último sorteio":"nos últimos "+k+" sorteios"} não concorre nesta cartela.`:"";
+  const H=S.history.slice(-6).reverse();$("histBox").classList.toggle("hidden",!H.length);
+  $("hist").innerHTML=H.map(h=>`<li>Rodada ${esc(h.round)} · <b>${esc(h.winners[0]?.buyer||h.winners[0]?.name)}</b> · ${esc(brl(h.winners.reduce((a,w)=>a+(+w.prize||0),0)))}</li>`).join("");
+  $("drawer").classList.toggle("open",host&&panel);$("bHost").textContent=host?(panel?"Fechar painel":"Abrir painel"):"Sou o apresentador";
+  if(host){
+    for(const [id,k] of [["hTitle","title"],["hPrice","price"],["hRule","rule"],["hType","type"]]) if(document.activeElement!==$(id)) $(id).value=S[k];
+    $("hCount").value=String(N);$("hPN").value=String(S.prizes.length);
+    $("hType").disabled=s>0;$("hCount").disabled=s>0;$("bNames").disabled=s>0;
+    $("pChips").innerHTML=PRICES.map(v=>`<button type="button" data-v="${v}" class="${v==S.price?"on":""}">R$ ${v}</button>`).join("");
+    $("cChips").innerHTML=Object.entries(PAPERS).map(([k,c])=>`<button type="button" class="sw ${k===S.color?"on":""}" data-c="${k}" style="background:${c}" aria-label="Cor ${k}"></button>`).join("");
+    if(!$("pzIn").contains(document.activeElement))$("pzIn").innerHTML=S.prizes.map((p,i)=>`<label for="pz${i}">${i+1}º prêmio (R$)</label><input type="number" min="0" step="1" inputmode="numeric" id="pz${i}" data-i="${i}" value="${+p.amount>0?esc(p.amount):""}" placeholder="${i===0?"Automático: 70% = "+esc(brl(full*.7)):"Valor do "+(i+1)+"º prêmio"}">`).join("");
+    const sum=S.prizes.reduce((a,_,i)=>a+prizeAt(i,full),0);
+    $("calc").textContent=`Cartela cheia: ${N} × ${brl(S.price)} = ${brl(full)}. Prêmios: ${brl(sum)} (${full?Math.round(sum/full*100):0}%). Organização: ${brl(full-sum)}.`;
+    $("buyers").innerHTML=sold().map(n=>{const p=P[n.id]||{};return `<li><b>${esc(n.name)}</b> · ${esc(p.buyer||n.buyer||"")} · ${esc(p.phone||n.tail)}</li>`}).join("")||"<li>Nenhum vendido ainda.</li>";
+  }
+}
+
+const CFG=window.CARTELA_CFG||{};let sb=null,PIN="";
+try{if(CFG.url&&window.supabase)sb=window.supabase.createClient(CFG.url,CFG.key)}catch(e){sb=null}
+async function save(){
+  if(!S)return;if(host)computeExcluded();
+  if(sb){const {error}=await sb.rpc("cartela_save",{p_pin:PIN,p_data:JSON.parse(JSON.stringify(S))});if(error){toast("Não deu para salvar. Confira o código do apresentador.");return false}}
+  else{try{localStorage.setItem(LS,JSON.stringify({S,P}))}catch(e){}}
+  return true;
+}
+async function savePriv(){
+  if(sb){const {error}=await sb.rpc("cartela_save_priv",{p_pin:PIN,p_data:JSON.parse(JSON.stringify(P))});if(error)toast("Telefones não salvos.")}
+  else{try{localStorage.setItem(LS,JSON.stringify({S,P}))}catch(e){}}
+}
+function onState(data){
+  const first=!ready;S=normalize(data);ready=true;
+  const now=new Set(sold().map(n=>n.id));
+  if(!first&&prevSold&&!animating){const nw=sold().filter(n=>!prevSold.has(n.id));if(nw.length===1)flySale(nw[0])}
+  prevSold=now;
+  const rAt=S.result?.at||null;
+  if(first){seenRes=rAt;render();return}
+  if(rAt&&rAt!==seenRes){seenRes=rAt;playDraw();return}
+  seenRes=rAt;if(!animating)render();
+}
+function localBoot(){
+  let o=null;try{o=JSON.parse(localStorage.getItem(LS)||"null")}catch(e){}
+  P=o?.P||{};onState(o?.S||fresh());$("saveInfo").textContent="Salvo neste navegador.";
+}
+let lastJson="";
+async function pull(){
+  const {data,error}=await sb.from("cartela_state").select("data").eq("id","atual").maybeSingle();
+  if(error)return;const j=JSON.stringify(data?.data||null);if(j===lastJson)return;lastJson=j;
+  if(data?.data)onState(structuredClone(data.data));else if(!ready){S=fresh();ready=true;render()}
+}
+async function boot(){
+  if(!sb){localBoot();return}
+  $("saveInfo").textContent="Tudo salvo online. Quem abrir o link vê a cartela e o resultado.";
+  await pull();if(!ready)localBoot();
+  try{sb.channel("cartela").on("postgres_changes",{event:"*",schema:"public",table:"cartela_state"},()=>pull()).subscribe()}catch(e){}
+  setInterval(pull,8000);
+}
+boot();
+
+try{const q=new URLSearchParams(location.search).get("h");if(q){localStorage.setItem("cartela-pin",q);history.replaceState(null,"",location.pathname)}}catch(e){}
+function askPin(){return new Promise(r=>{const d=$("dPin");$("pinIn").value="";d.returnValue="";d.onclose=()=>r(d.returnValue==="ok"?$("pinIn").value.trim():null);d.showModal()})}
+async function toggleHost(){
+  if(!host){
+    if(sb){
+      let pin="";try{pin=localStorage.getItem("cartela-pin")||""}catch(e){}
+      if(!pin)pin=await askPin();if(!pin)return;
+      const {data,error}=await sb.rpc("cartela_get_priv",{p_pin:pin});
+      if(error){try{localStorage.removeItem("cartela-pin")}catch(e){}toast("Código errado.");return}
+      PIN=pin;try{localStorage.setItem("cartela-pin",pin)}catch(e){}P=data||{};
+    }
+    host=true;panel=true;
+  }else panel=!panel;
+  render();
+}
+$("bHost").addEventListener("click",toggleHost);$("bClose").addEventListener("click",()=>{panel=false;render()});
+$("bLeave").addEventListener("click",()=>{panel=false;host=false;render()});
+let editing=null;
+$("grid").addEventListener("click",e=>{
+  const b=e.target.closest(".c");if(!b||!host||animating)return;
+  if(S.result){toast("Sorteio já feito. Use “Nova rodada” para começar outra cartela.");return}
+  const n=S.names.find(x=>x.id===b.dataset.id);if(!n)return;
+  editing=n.id;const p=P[n.id]||{};
+  $("dnTitle").textContent=n.name;$("dnBuyer").value=p.buyer||n.buyer||"";$("dnPhone").value=p.phone||"";
+  $("dnFree").classList.toggle("hidden",!n.sold);$("dName").showModal();
+});
+$("dName").addEventListener("close",async()=>{
+  const v=$("dName").returnValue,n=S.names.find(x=>x.id===editing);if(!n||!v||v==="cancel")return;
+  if(v==="sell"){const phone=$("dnPhone").value.trim(),buyer=$("dnBuyer").value.trim();n.sold=true;n.tail=mask(phone);n.buyer=buyer;P[n.id]={phone,buyer}}
+  else{n.sold=false;n.tail="";n.buyer="";delete P[n.id]}
+  render();await save();await savePriv();
+});
+const setField=(id,k,f=x=>x)=>$(id).addEventListener("change",async()=>{S[k]=f($(id).value);render();await save()});
+setField("hTitle","title",v=>v.trim()||"Cartela premiada");
+setField("hPrice","price",v=>Math.max(1,Math.round(+v||10)));
+setField("hRule","rule",v=>+v||0);
+const regen=async(type,count)=>{if(sold().length)return;S.type=type;S.names=newNames(type,count);P={_wins:P._wins||[]};render();await save();await savePriv()};
+$("hType").addEventListener("change",()=>regen($("hType").value,S.names.length));
+$("hCount").addEventListener("change",()=>regen(S.type,+$("hCount").value));
+$("bNames").addEventListener("click",async()=>{await regen(S.type,S.names.length);toast("Nova cartela gerada.")});
+$("pChips").addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;S.price=+b.dataset.v;render();await save()});
+$("cChips").addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;S.color=b.dataset.c;render();await save()});
+$("hPN").addEventListener("change",async()=>{const n=+$("hPN").value;S.prizes=Array.from({length:n},(_,i)=>S.prizes[i]||{amount:null});$("pzIn").innerHTML="";render();await save()});
+$("pzIn").addEventListener("change",async e=>{const i=+e.target.dataset.i;if(!S.prizes[i])return;const v=+e.target.value;S.prizes[i]={amount:v>0?v:null};e.target.blur();render();await save()});
+$("bRound").addEventListener("click",async()=>{
+  if(!(await ask("Nova rodada",S.result?"O resultado vai para o histórico e começa uma cartela nova, com o mesmo tipo e quantidade.":"Ainda não teve sorteio nesta cartela. Quem já comprou será apagado. Continuar?")))return;
+  if(S.result)S.history.push({round:S.result.round,at:S.result.at,winners:S.result.winners.map(w=>({pos:w.pos,name:w.name,buyer:w.buyer,prize:w.prize}))});
+  S.history=S.history.slice(-30);S.result=null;S.names=newNames(S.type,S.names.length);S.round=(S.round||1)+1;P={_wins:P._wins||[]};seenRes=null;
+  render();await save();await savePriv();
+});
+$("bReset").addEventListener("click",async()=>{
+  if(!(await ask("Zerar histórico","Apaga os sorteios anteriores, o último ganhador e o total de prêmios pagos. A cartela atual continua.")))return;
+  S.history=[];S.paid=0;if(S.result){S.result=null;seenRes=null}P._wins=[];render();await save();await savePriv();
+});
+async function doDraw(){
+  if(S.result||animating)return;panel=false;render();computeExcluded();
+  const pool=eligible(),N=S.names.length,s=sold().length;if(!pool.length){toast("Nenhum item pode concorrer ainda.");return}
+  const n=Math.min(S.prizes.length,pool.length);
+  const msg=(s<N?`A cartela ainda não fechou: faltam ${N-s}. `:"")+`Vão ser sorteados ${n} ganhador(es) ao acaso entre ${pool.length} que concorrem. Não dá para desfazer.`;
+  if(!(await ask("Sortear agora?",msg)))return;
+  const total=s*S.price,rest=pool.slice(),winners=[];
+  for(let i=0;i<n;i++){const w=rest.splice(rnd(rest.length),1)[0],p=P[w.id]||{};winners.push({pos:i+1,id:w.id,name:w.name,buyer:p.buyer||w.buyer||"",tail:w.tail,prize:prizeAt(i,total)})}
+  S.result={at:new Date().toISOString(),code:uid().toUpperCase(),round:S.round,count:pool.length,out:s-pool.length,total,winners};
+  S.paid=Math.round(((+S.paid||0)+winners.reduce((a,w)=>a+w.prize,0))*100)/100;
+  seenRes=S.result.at;
+  if(await save()!==false){const ph=winners.map(w=>P[w.id]?.phone).filter(Boolean);if(ph.length){P._wins=[...(P._wins||[]),...ph].slice(-30);savePriv()}playDraw()}
+}
+$("bDraw").addEventListener("click",doDraw);
+$("bDraw2").addEventListener("click",doDraw);
+
+async function playDraw(){
+  const r=S.result;if(!r)return;animating=true;revealed=new Set();render();
+  const o=$("ov"),b=$("ovbox");
+  for(let c=5;c>0;c--){b.innerHTML=`<div class="lbl">O sorteio começa em</div><div class="cd">${c}</div>`;o.classList.add("show");await sleep(reduce?300:1000)}
+  o.classList.remove("show");
+  for(const w of r.winners.slice().reverse()){
+    const cards=[...document.querySelectorAll("#grid .c.sold")].filter(c=>!revealed.has(c.dataset.id));
+    if(cards.length>1&&!reduce){
+      const wi=Math.max(0,cards.findIndex(c=>c.dataset.id===w.id)),steps=cards.length*3+wi+1;
+      for(let k=0;k<steps;k++){cards.forEach(c=>c.classList.remove("hit"));cards[k%cards.length].classList.add("hit");await sleep(60+Math.pow(k/steps,3)*480)}
+      await sleep(400);cards.forEach(c=>c.classList.remove("hit"));
+    }
+    revealed.add(w.id);render();
+    const ph=host?(P[w.id]?.phone||w.tail):w.tail;
+    await overlay(`<div class="lbl">${w.pos}º prêmio</div><div class="big">${esc(w.buyer||w.name)}</div><p>Escolheu <b style="color:#fff">${esc(w.name)}</b>${ph?` · WhatsApp <b style="color:#fff">${esc(ph)}</b>`:""}</p><div class="amt">${esc(brl(w.prize))}</div>`,w.pos===1?14000:6000);
+  }
+  animating=false;render();
+}
+function overlay(html,ms){
+  return new Promise(res=>{
+    const o=$("ov"),b=$("ovbox");b.innerHTML=html+'<p style="margin-top:16px"><button type="button" id="ovx">Continuar</button></p>';
+    o.classList.add("show");confetti();
+    let t;const done=()=>{clearTimeout(t);o.classList.remove("show");res()};t=setTimeout(done,ms);
+    $("ovx").addEventListener("click",done);
+  });
+}
+function flySale(n){
+  const d=document.createElement("div");d.className="fly";
+  d.innerHTML=`Vendido! <b>${esc(n.name)}</b>${n.buyer?` para <b>${esc(n.buyer)}</b>`:""}`;
+  document.body.appendChild(d);setTimeout(()=>d.remove(),4500);
+}
+function confetti(){
+  if(reduce)return;const c=$("fx"),x=c.getContext("2d");c.width=innerWidth;c.height=innerHeight;
+  const col=["#ffc83d","#ff3b3b","#ffffff","#ff9d1c","#4f8bff"];
+  const ps=Array.from({length:180},()=>({x:Math.random()*c.width,y:-20-Math.random()*c.height*.5,vx:(Math.random()-.5)*4,vy:2+Math.random()*4,r:Math.random()*6.28,s:6+Math.random()*8,c:col[rnd(col.length)]}));
+  let f=0;(function step(){x.clearRect(0,0,c.width,c.height);for(const p of ps){p.x+=p.vx;p.y+=p.vy;p.r+=.1;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);x.restore()}if(++f<240)requestAnimationFrame(step);else x.clearRect(0,0,c.width,c.height)})();
+}
+
+const gift=(a,b)=>`<svg width="64" height="64" viewBox="0 0 64 64"><rect x="8" y="26" width="48" height="32" rx="3" fill="${a}"/><rect x="4" y="18" width="56" height="12" rx="3" fill="${a}" style="filter:brightness(1.15)"/><rect x="28" y="18" width="8" height="40" fill="${b}"/><path d="M32 18c-6-12-20-10-14-2 3 3 14 2 14 2zm0 0c6-12 20-10 14-2-3 3-14 2-14 2z" fill="none" stroke="${b}" stroke-width="4"/></svg>`;
+const coin=`<svg width="46" height="46" viewBox="0 0 46 46"><circle cx="23" cy="23" r="21" fill="#e0a21c"/><circle cx="23" cy="23" r="16" fill="#ffd25a" stroke="#b97d0b" stroke-width="2"/><text x="23" y="28" text-anchor="middle" font-family="Archivo Black,sans-serif" font-size="13" fill="#8a5a00">R$</text></svg>`;
+const star=`<svg width="34" height="34" viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.5 7L12 17.6 5.7 21.1l1.5-7L2 9.3l7-.8z" fill="#ffc83d"/></svg>`;
+const items=[[gift("#d81f2a","#ffc83d"),"4%","62%",0],[gift("#2456d6","#ffc83d"),"88%","18%",-2],[gift("#d81f2a","#ffc83d"),"90%","80%",-4],[coin,"22%","88%",-1],[coin,"70%","8%",-3],[star,"30%","10%",-5],[star,"64%","90%",-2],[gift("#2456d6","#ffc83d"),"16%","30%",-6],[coin,"96%","50%",-2.5]];
+$("decor").innerHTML=items.map(([h,l,t,d],i)=>`<div style="left:${l};top:${t};animation-delay:${d}s;animation-duration:${6+i%3}s">${h}</div>`).join("");
+const bulbs="<i></i>".repeat(16);$("bl").innerHTML=bulbs;$("br").innerHTML=bulbs;$("bt").innerHTML="<i></i>".repeat(24);
+const sky=$("sky"),sx=sky.getContext("2d");let stars=[];
+function sizeSky(){sky.width=innerWidth;sky.height=innerHeight;stars=Array.from({length:Math.round(innerWidth*innerHeight/5000)},()=>({x:Math.random()*sky.width,y:Math.random()*sky.height,r:Math.random()*1.4+.2,p:Math.random()*6.28,v:.01+Math.random()*.03}))}
+function drawSky(){sx.clearRect(0,0,sky.width,sky.height);for(const s of stars){s.p+=s.v;sx.globalAlpha=.35+.65*Math.abs(Math.sin(s.p));sx.fillStyle="#fff";sx.beginPath();sx.arc(s.x,s.y,s.r,0,6.28);sx.fill()}if(!reduce)requestAnimationFrame(drawSky)}
+addEventListener("resize",sizeSky);sizeSky();drawSky();
+{const img=new Image();img.crossOrigin="anonymous";img.onload=()=>{try{
+  const W=img.width,H=img.height,t=document.createElement("canvas");t.width=W;t.height=H;const tx=t.getContext("2d");tx.drawImage(img,0,0);const src=tx.getImageData(0,0,W,H).data;
+  const D=640,r=D/2,c=document.createElement("canvas");c.width=c.height=D;const cx=c.getContext("2d"),out=cx.createImageData(D,D),o=out.data;
+  let mn=255,mx=0;for(let i=0;i<src.length;i+=4){const v=src[i];if(v<mn)mn=v;if(v>mx)mx=v}
+  for(let y=0;y<D;y++)for(let x=0;x<D;x++){const nx=(x+.5-r)/r,ny=(r-(y+.5))/r,d2=nx*nx+ny*ny;if(d2>1)continue;
+    const nz=Math.sqrt(1-d2),lon=Math.atan2(nx,nz),lat=Math.asin(ny);const u=Math.min(W-1,Math.max(0,Math.round((lon/(2*Math.PI)+.5)*W-.5))),v=Math.min(H-1,Math.max(0,Math.round((.5-lat/Math.PI)*H-.5)));
+    let g=(src[(v*W+u)*4]-mn)/(mx-mn);g=Math.min(1,g*1.08)**1.8*(0.55+0.45*nz**0.6)*262;
+    const k=(y*D+x)*4;o[k]=g;o[k+1]=g*.99;o[k+2]=g*.96;o[k+3]=Math.min(1,(1-Math.sqrt(d2))*r*1.5)*255}
+  cx.putImageData(out,0,0);document.querySelector(".moon").style.backgroundImage=`url(${c.toDataURL("image/webp",.85)})`;
+}catch(e){}};img.src="https://cdn.jsdelivr.net/gh/mrdoob/three.js@r170/examples/textures/planets/moon_1024.jpg"}
+}
+</script>
+</body>
+</html>
